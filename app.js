@@ -146,15 +146,15 @@ document.querySelectorAll('#imgSwitchGroup .seg-btn').forEach((btn) => {
 });
 
 // ============================================================================
-// 4. SLIDE 4: DYNAMIC MECHANISM SIMULATOR (PLAY/PAUSE + LOAD + GEOGRID)
+// 4. SLIDE 4: DYNAMIC MECHANISM SIMULATOR (MANUAL PLAY, LOADING ONLY 18->120)
 // ============================================================================
 const mechSvg = document.getElementById('mechSvg');
 const simSlider = document.getElementById('simLoadSlider');
 const btnSimPlay = document.getElementById('btnSimPlay');
-let simLoad = 72;
+const btnSimReset = document.getElementById('btnSimReset');
+let simLoad = 18;
 let simGridOn = true;
-let simPlaying = true;
-let simDir = 1;
+let simPlaying = false;
 
 const fmt = (val, dec = 2) => Number(val).toFixed(dec).replace('.', ',');
 
@@ -265,33 +265,53 @@ document.querySelectorAll('#simGridToggle .seg-btn').forEach((btn) => {
 });
 
 btnSimPlay.addEventListener('click', () => {
+  if (!simPlaying && simLoad >= 120) {
+    simLoad = 18;
+    simSlider.value = '18';
+    updateMechanismSim();
+  }
   simPlaying = !simPlaying;
-  btnSimPlay.textContent = simPlaying ? '⏸ Tạm dừng mô phỏng' : '▶ Tiếp tục mô phỏng';
+  btnSimPlay.textContent = simPlaying ? '⏸ Tạm dừng mô phỏng' : '▶ Chạy mô phỏng tăng tải';
+});
+
+btnSimReset.addEventListener('click', () => {
+  simPlaying = false;
+  simLoad = 18;
+  simSlider.value = '18';
+  btnSimPlay.textContent = '▶ Chạy mô phỏng tăng tải';
+  updateMechanismSim();
 });
 
 setInterval(() => {
   if (!simPlaying || currentIndex !== 3) return;
-  simLoad += simDir * 1.5;
-  if (simLoad >= 120) { simLoad = 120; simDir = -1; }
-  if (simLoad <= 18) { simLoad = 18; simDir = 1; }
+  simLoad += 1;
+  if (simLoad >= 120) {
+    simLoad = 120;
+    simPlaying = false;
+    btnSimPlay.textContent = '▶ Chạy lại (18 → 120 kPa)';
+  }
   simSlider.value = String(Math.round(simLoad));
   updateMechanismSim();
-}, 90);
+}, 240);
 
 // ============================================================================
 // 5. GENERIC SVG LINE CHART RENDERER
 // ============================================================================
-function renderLineChart(svgEl, { xValues, xLabel, yLabel, yMin, yMax, series }) {
+function renderLineChart(svgEl, { xValues, xLabel, yLabel, yMin, yMax, series, invertY = false }) {
   const W = svgEl.viewBox.baseVal.width || 520;
   const H = svgEl.viewBox.baseVal.height || 270;
-  const pad = { top: 22, right: 20, bottom: 38, left: 48 };
+  const pad = invertY
+    ? { top: 44, right: 20, bottom: 18, left: 50 }
+    : { top: 22, right: 20, bottom: 38, left: 48 };
   const pw = W - pad.left - pad.right;
   const ph = H - pad.top - pad.bottom;
 
   const xMin = xValues[0];
   const xMax = xValues[xValues.length - 1];
   const sx = (x) => pad.left + ((x - xMin) / (xMax - xMin || 1)) * pw;
-  const sy = (y) => pad.top + ph - ((y - yMin) / (yMax - yMin || 1)) * ph;
+  const sy = (y) => invertY
+    ? pad.top + ((y - yMin) / (yMax - yMin || 1)) * ph
+    : pad.top + ph - ((y - yMin) / (yMax - yMin || 1)) * ph;
 
   let gridHtml = '';
   for (let i = 0; i <= 4; i++) {
@@ -302,7 +322,8 @@ function renderLineChart(svgEl, { xValues, xLabel, yLabel, yMin, yMax, series })
   }
   xValues.forEach((xv) => {
     const xp = sx(xv);
-    gridHtml += `<text x="${xp}" y="${H - 18}" text-anchor="middle" fill="#334155" font-size="11" font-weight="600" font-family="JetBrains Mono">${String(xv).replace('.', ',')}</text>`;
+    const yTick = invertY ? pad.top - 7 : H - 18;
+    gridHtml += `<text x="${xp}" y="${yTick}" text-anchor="middle" fill="#334155" font-size="11" font-weight="600" font-family="JetBrains Mono">${String(xv).replace('.', ',')}</text>`;
   });
 
   const pathsHtml = series
@@ -315,22 +336,26 @@ function renderLineChart(svgEl, { xValues, xLabel, yLabel, yMin, yMax, series })
     })
     .join('');
 
+  const legendY = invertY ? H - 6 : 10;
   const legendHtml = series
     .map((s, idx) => `
-      <g transform="translate(${pad.left + idx * 104}, 10)">
+      <g transform="translate(${pad.left + idx * 104}, ${legendY})">
         <line x1="0" y1="0" x2="14" y2="0" stroke="${s.color}" stroke-width="3.2"/>
         <text x="18" y="4" fill="#0f172a" font-size="10.8" font-weight="700">${s.label}</text>
       </g>
     `)
     .join('');
 
+  const xAxisY = invertY ? pad.top : H - pad.bottom;
+  const xLabelY = invertY ? 13 : H - 2;
+
   svgEl.innerHTML = `
     ${gridHtml}
     <line x1="${pad.left}" y1="${pad.top}" x2="${pad.left}" y2="${H - pad.bottom}" stroke="#64748b" stroke-width="1.5"/>
-    <line x1="${pad.left}" y1="${H - pad.bottom}" x2="${W - pad.right}" y2="${H - pad.bottom}" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="${pad.left}" y1="${xAxisY}" x2="${W - pad.right}" y2="${xAxisY}" stroke="#64748b" stroke-width="1.5"/>
     ${pathsHtml}
     ${legendHtml}
-    <text x="${W / 2}" y="${H - 2}" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">${xLabel}</text>
+    <text x="${W / 2}" y="${xLabelY}" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">${xLabel}</text>
     <text x="14" y="${H / 2}" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700" transform="rotate(-90 14 ${H / 2})">${yLabel}</text>
   `;
 }
@@ -387,9 +412,10 @@ function renderGroupCharts(filterKey) {
   renderLineChart(document.getElementById('groupSettleSvg'), {
     xValues: PRESSURE_LEVELS,
     xLabel: 'Cấp tải trọng p (kPa)',
-    yLabel: 'Độ lún S (mm)',
+    yLabel: 'Độ lún S (mm) ↓',
     yMin: 0,
     yMax: 18,
+    invertY: true,
     series: settleSeries,
   });
   renderLineChart(document.getElementById('groupNSvg'), {

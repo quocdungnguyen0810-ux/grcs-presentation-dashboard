@@ -219,7 +219,8 @@
               <h2 class="slide-title">Cơ chế Hiệu ứng Vòm, Màng kéo Lưới ĐKT &amp; Phình nở Thân trụ (2,5D–4D)</h2>
             </div>
             <div style="display:flex;gap:8px;align-items:center;">
-              <button class="btn-action" id="btnSimPlay">⏸ Tạm dừng mô phỏng</button>
+              <button class="btn-action" id="btnSimPlay">▶ Chạy mô phỏng tăng tải</button>
+              <button class="btn-action" id="btnSimReset" title="Đặt lại tải trọng 18 kPa">↺ 18 kPa</button>
               <div class="seg-group" id="simGridToggle">
                 <button class="seg-btn active" data-grid="on">Có Lưới ĐKT</button>
                 <button class="seg-btn" data-grid="off">Không Lưới</button>
@@ -230,7 +231,7 @@
             <div class="card highlight stagger stagger-1">
               <div class="card-title">
                 <span>Mặt cắt Mô phỏng Động (s/D = 2,5 · Nhóm trụ 2×2)</span>
-                <span class="pill gold" id="simLoadBadge">p = 72 kPa</span>
+                <span class="pill gold" id="simLoadBadge">p = 18 kPa</span>
               </div>
               <div class="chart-box">
                 <svg id="mechSvg" viewBox="0 0 560 340" aria-label="Mô phỏng động cơ chế làm việc"></svg>
@@ -239,8 +240,8 @@
             <div class="card stagger stagger-2" style="justify-content:space-between;">
               <div class="card-title"><span>Bảng Điều khiển &amp; Thông số Đo Thời gian thực</span></div>
               <div class="slider-row">
-                <div class="slider-head"><span>Cấp tải trọng tác dụng p (kPa)</span><strong id="simLoadVal">72 kPa</strong></div>
-                <input type="range" id="simLoadSlider" min="18" max="120" step="1" value="72" />
+                <div class="slider-head"><span>Cấp tải trọng tác dụng p (kPa)</span><strong id="simLoadVal">18 kPa</strong></div>
+                <input type="range" id="simLoadSlider" min="18" max="120" step="1" value="18" />
               </div>
               <div class="kpi-row" style="grid-template-columns:1fr 1fr;">
                 <div class="kpi-box"><div class="kpi-label">Ứng suất đỉnh trụ σ<sub>c</sub></div><div class="kpi-val gold" id="simSigmaC">162,0 kPa</div></div>
