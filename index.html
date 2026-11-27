@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRCS-App 16:9 Presentation &amp; Interactive Dashboard — NCS. Nguyễn Hải Hà</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="viewport-shell">
+    <div class="stage-16x9" id="stageRoot">
+      <!-- TOP BAR -->
+      <header class="stage-header">
+        <div class="brand-cluster">
+          <img src="./assets/geo.utc.png" alt="Logo UTC" class="brand-logo" />
+          <div>
+            <div class="brand-title">GRCS-APP &amp; DASHBOARD BÁO CÁO LUẬN ÁN TIẾN SĨ</div>
+            <div class="brand-sub">TRỤ VLHR KẾT HỢP LƯỚI ĐKT · BỘ MÔN ĐỊA KỸ THUẬT &amp; KHÔNG GIAN NGẦM (UTC)</div>
+          </div>
+        </div>
+        <div class="header-pills">
+          <span class="pill green"><span class="live-dot"></span> Mô phỏng động 16:9</span>
+          <span class="pill gold" id="headerSection">1 / 10 · Trang bìa</span>
+          <button class="nav-btn" id="btnOverview" title="Danh sách slide (G)">☰ Mục lục</button>
+          <button class="nav-btn" id="btnFullscreen" title="Toàn màn hình (F)">⛶ Toàn màn hình</button>
+        </div>
+      </header>
+
+      <!-- SLIDE VIEWPORT -->
+      <main class="slide-viewport" id="slideViewport">
+
+        <!-- SLIDE 1: COVER & HERO -->
+        <section class="slide active" data-title="Trang bìa &amp; Tổng quan" tabindex="-1">
+          <div class="hero-cover">
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="hero-badge stagger stagger-1">🎓 BẢO VỆ LUẬN ÁN TIẾN SĨ CẤP TRƯỜNG · THÁNG 11/2026</div>
+              <h1 class="hero-h1 stagger stagger-2">
+                NGHIÊN CỨU ỨNG XỬ CỦA <span>TRỤ VẬT LIỆU HẠT RỜI</span> KẾT HỢP <span>LƯỚI ĐỊA KỸ THUẬT</span> XỬ LÝ NỀN ĐẤT YẾU CHO XÂY DỰNG CÔNG TRÌNH GIAO THÔNG
+              </h1>
+              <div class="hero-meta stagger stagger-3">
+                <div>Nghiên cứu sinh: <strong>NCS. Nguyễn Hải Hà</strong></div>
+                <div>Ngành: <strong>Kỹ thuật xây dựng công trình giao thông (9580205)</strong></div>
+                <div>Tập thể hướng dẫn: <strong>PGS.TS. Nguyễn Đức Mạnh · PGS.TS. Đặng Hồng Lam</strong></div>
+                <div>Nền tảng số: <strong>GRCS-App (React/TS/Plaxis 3D)</strong></div>
+              </div>
+              <div class="kpi-row stagger stagger-4">
+                <div class="kpi-box">
+                  <div class="kpi-label">Thí nghiệm MHVL</div>
+                  <div class="kpi-val gold">18 TN</div>
+                  <div class="kpi-sub">Tỷ lệ 1:20 (Trụ đơn &amp; Nhóm)</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-label">Tăng q<sub>ult</sub> nhờ lưới</div>
+                  <div class="kpi-val green">+27,0%</div>
+                  <div class="kpi-sub">Tại I<sub>L</sub> = 1,5 (+12,7% ở I<sub>L</sub>=0,78)</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-label">Giảm lún (s/D 3,5→2,5)</div>
+                  <div class="kpi-val blue">-52,6%</div>
+                  <div class="kpi-sub">17,32 mm → 8,21 mm (p=120 kPa)</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-label">Kiểm chứng Plaxis 3D</div>
+                  <div class="kpi-val gold">R² &gt; 0,94</div>
+                  <div class="kpi-sub">RMSE &lt; 7% · 3 công thức đề xuất</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card highlight stagger stagger-3" style="height:100%;justify-content:space-between;">
+              <div class="card-title">
+                <span>Sơ đồ Tương tác Hệ Nền – Trụ – Lưới</span>
+                <span class="pill green">Tỷ lệ 1:20</span>
+              </div>
+              <div class="chart-box">
+                <svg viewBox="0 0 420 320" aria-label="Sơ đồ hệ trụ VLHR kết hợp lưới ĐKT">
+                  <defs>
+                    <linearGradient id="soilGrad1" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#dbeafe"/>
+                      <stop offset="100%" stop-color="#bfdbfe"/>
+                    </linearGradient>
+                    <linearGradient id="colGrad1" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#64748b"/>
+                      <stop offset="50%" stop-color="#94a3b8"/>
+                      <stop offset="100%" stop-color="#475569"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Load arrows -->
+                  <g stroke="#b01e2e" stroke-width="2.8" fill="#b01e2e">
+                    <line x1="90" y1="16" x2="90" y2="42"/><polygon points="85,38 95,38 90,46"/>
+                    <line x1="150" y1="16" x2="150" y2="42"/><polygon points="145,38 155,38 150,46"/>
+                    <line x1="210" y1="16" x2="210" y2="42"/><polygon points="205,38 215,38 210,46"/>
+                    <line x1="270" y1="16" x2="270" y2="42"/><polygon points="265,38 275,38 270,46"/>
+                    <line x1="330" y1="16" x2="330" y2="42"/><polygon points="325,38 335,38 330,46"/>
+                  </g>
+                  <text x="210" y="13" text-anchor="middle" fill="#b01e2e" font-size="12" font-weight="800" font-family="JetBrains Mono">Tải trọng đắp p = 18 → 120 kPa</text>
+                  <!-- Sand cushion -->
+                  <rect x="40" y="50" width="340" height="46" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                  <text x="210" y="70" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="700">Lớp đệm cát &amp; Hiệu ứng vòm (H &gt; 1,4(s−a))</text>
+                  <!-- Arching lines -->
+                  <path d="M 130 96 Q 170 62 210 96" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>
+                  <path d="M 210 96 Q 250 62 290 96" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>
+                  <!-- Geogrid -->
+                  <line x1="40" y1="98" x2="380" y2="98" stroke="#059669" stroke-width="4.5" stroke-dasharray="8 3"/>
+                  <text x="376" y="116" text-anchor="end" fill="#065f46" font-size="11" font-weight="800">Lưới ĐKT (T = 200 kN/m)</text>
+                  <!-- Soft soil -->
+                  <rect x="40" y="102" width="340" height="170" fill="url(#soilGrad1)" stroke="#64748b"/>
+                  <!-- Columns -->
+                  <rect x="115" y="102" width="34" height="170" fill="url(#colGrad1)" stroke="#334155" stroke-width="1.2"/>
+                  <rect x="271" y="102" width="34" height="170" fill="url(#colGrad1)" stroke="#334155" stroke-width="1.2"/>
+                  <!-- Bulging highlight -->
+                  <ellipse cx="132" cy="155" rx="22" ry="26" fill="none" stroke="#b01e2e" stroke-width="2" stroke-dasharray="4 2"/>
+                  <ellipse cx="288" cy="155" rx="22" ry="26" fill="none" stroke="#b01e2e" stroke-width="2" stroke-dasharray="4 2"/>
+                  <text x="210" y="160" text-anchor="middle" fill="#b01e2e" font-size="11.5" font-weight="800">Vùng phình nở 2,5D–4D</text>
+                  <text x="210" y="200" text-anchor="middle" fill="#1f2937" font-size="11.5" font-weight="600">Nền đất sét pha yếu Thường Tín</text>
+                  <text x="210" y="218" text-anchor="middle" fill="#002060" font-size="11.5" font-weight="700" font-family="JetBrains Mono">I<tspan dy="3" font-size="8.5">L</tspan><tspan dy="-3"> = 0,78 / 1,0 / 1,5</tspan></text>
+                  <!-- Bottom sand -->
+                  <rect x="40" y="272" width="340" height="32" rx="3" fill="#fde68a" stroke="#b45309"/>
+                  <text x="210" y="292" text-anchor="middle" fill="#78350f" font-size="11.5" font-weight="700">Lớp đệm cát thoát nước đáy (200 mm)</text>
+                </svg>
+              </div>
+              <div style="font-size:0.84rem;color:var(--text-muted);text-align:center;font-weight:600;">
+                Nhấn <strong style="color:var(--utc-red);">→</strong> hoặc <strong style="color:var(--utc-red);">Space</strong> để chuyển slide · Dùng nút tương tác ngay trên từng trang
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 2: GRCS-APP ARCHITECTURE -->
+        <section class="slide" data-title="Kiến trúc Webapp GRCS-App" tabindex="-1">
+          <div class="slide-head">
+            <div>
+              <div class="slide-kicker">Kiến trúc Phần mềm &amp; Dashboard Số hóa Luận án</div>
+              <h2 class="slide-title">Hệ sinh thái Webapp GRCS-App (13 Phân hệ · 3 Trụ cột · 3 Chế độ Trình bày)</h2>
+            </div>
+            <span class="slide-badge">github.com/quocdungnguyen0810-ux/grcs-app</span>
+          </div>
+          <div class="grid-2-asym">
+            <div class="card stagger stagger-1">
+              <div class="card-title">
+                <span>Chọn Trụ cột Kiến trúc để xem chi tiết</span>
+                <div class="seg-group" id="pillarSelector">
+                  <button class="seg-btn active" data-pillar="basis">1. Cơ sở</button>
+                  <button class="seg-btn" data-pillar="model">2. Mô hình</button>
+                  <button class="seg-btn" data-pillar="results">3. Kết quả</button>
+                </div>
+              </div>
+              <div id="pillarDetailBox" style="display:flex;flex-direction:column;gap:8px;flex:1;overflow:hidden;"></div>
+            </div>
+            <div class="card highlight stagger stagger-2">
+              <div class="card-title">
+                <span>Giá trị Chuyển đổi Số từ Luận án → Webapp</span>
+                <span class="pill gold">Lab · Defense · Slide</span>
+              </div>
+              <ul class="bullet-list">
+                <li><span class="bullet-dot"></span><span><strong>Zero-Hallucination Data:</strong> 100% số liệu thực nghiệm (Bảng 3.4–3.18) và mô phỏng số Plaxis 3D (Bảng 4.1–4.27) được cấu trúc hóa trong <code>src/lib/data.ts</code>.</span></li>
+                <li><span class="bullet-dot"></span><span><strong>Mô phỏng Vật lý Trực quan:</strong> Tái hiện động hiệu ứng vòm đất, màng kéo lưới ĐKT và phình nở thân trụ theo thời gian thực.</span></li>
+                <li><span class="bullet-dot"></span><span><strong>Công cụ Tính toán Thiết kế:</strong> Tích hợp trực tiếp các công thức đề xuất (q<sub>ult</sub>, σ<sub>c</sub>, σ<sub>s</sub>, n, β) kèm kiểm tra phạm vi áp dụng.</span></li>
+                <li><span class="bullet-dot"></span><span><strong>Đa chế độ Phục vụ Hội đồng:</strong> Chuyển đổi linh hoạt giữa chế độ <em>Lab</em> (chi tiết kỹ thuật), <em>Defense</em> (bảo vệ) và <em>Dashboard 16:9</em>.</span></li>
+              </ul>
+              <div class="kpi-row-3" style="margin-top:auto;">
+                <div class="kpi-box"><div class="kpi-label">Phân hệ</div><div class="kpi-val gold">13 Tabs</div></div>
+                <div class="kpi-box"><div class="kpi-label">Kịch bản TN</div><div class="kpi-val green">9 Kịch bản</div></div>
+                <div class="kpi-box"><div class="kpi-label">Đồ thị động</div><div class="kpi-val blue">Interactive</div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 3: EXPERIMENTAL MODEL 1:20 -->
+        <section class="slide" data-title="Mô hình Vật lý Tỷ lệ 1:20" tabindex="-1">
+          <div class="slide-head">
+            <div>
+              <div class="slide-kicker">Chương 2 &amp; 3 · Thiết kế Mô hình Vật lý Trọng lực 1g</div>
+              <h2 class="slide-title">Hệ thống Thí nghiệm Tỷ lệ 1:20 &amp; Quy trình Chế tạo Chuẩn hóa</h2>
+            </div>
+            <div class="seg-group" id="imgSwitchGroup">
+              <button class="seg-btn active" data-img="setup">Sơ đồ Thiết bị (experiment_setup)</button>
+              <button class="seg-btn" data-img="const">Chế tạo Mô hình (model_construction)</button>
+            </div>
+          </div>
+          <div class="grid-2-asym">
+            <div class="card stagger stagger-1">
+              <div class="card-title">
+                <span id="imgCaption">Cấu tạo Hệ khung gia tải, Thùng thí nghiệm &amp; Cảm biến đo</span>
+                <span class="pill green">CRP 0,061 mm/phút</span>
+              </div>
+              <div class="img-frame">
+                <img id="expImagePreview" src="./assets/experiment_setup.png" alt="Mô hình thí nghiệm GRCS 1:20" />
+              </div>
+            </div>
+            <div class="card stagger stagger-2" style="justify-content:space-between;">
+              <div class="card-title"><span>Bảng Quy đổi Tỷ lệ 1:20 (Bảng 3.4)</span><span class="pill gold">D/d<sub>50</sub> ≈ 20</span></div>
+              <table class="data-table">
+                <thead>
+                  <tr><th>Thông số</th><th>Nguyên mẫu</th><th>Mô hình 1:20</th><th>Đơn vị</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Chiều dày đất yếu H<sub>đy</sub></td><td class="mono">12.000</td><td class="mono" style="color:var(--utc-gold)">600</td><td>mm</td></tr>
+                  <tr><td>Đường kính trụ D</td><td class="mono">800</td><td class="mono" style="color:var(--utc-gold)">40</td><td>mm</td></tr>
+                  <tr><td>Chiều dài trụ L</td><td class="mono">12.000</td><td class="mono" style="color:var(--utc-gold)">600</td><td>mm</td></tr>
+                  <tr><td>Khoảng cách trụ s (s/D=2,5)</td><td class="mono">2.000</td><td class="mono" style="color:var(--utc-gold)">100</td><td>mm</td></tr>
+                  <tr><td>Độ cứng lưới ĐKT (J)</td><td class="mono">2.000</td><td class="mono" style="color:var(--geo-green-soft)">2.000</td><td>kN/m</td></tr>
+                  <tr><td>Cường độ kéo đứt lưới (T)</td><td class="mono">200</td><td class="mono" style="color:var(--geo-green-soft)">209,4</td><td>kN/m</td></tr>
+                </tbody>
+              </table>
+              <div class="formula-box" style="font-size:0.86rem;">
+                <strong>Đất yếu Thường Tín (Bảng 3.5 &amp; 3.10):</strong> W<sub>chế bị</sub> = 46,7% · W<sub>L</sub> = 50,1% · W<sub>P</sub> = 35,4% · I<sub>P</sub> = 14,7% · γ = 16,6 kN/m<sup>3</sup> · e<sub>0</sub> = 1,313 · Màng PE + mỡ silicon (μ &lt; 0,1).
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 4: DYNAMIC MECHANISM SIMULATOR -->
+        <section class="slide" data-title="Mô phỏng Động Cơ chế Tương tác" tabindex="-1">
+          <div class="slide-head">
+            <div>
+              <div class="slide-kicker">Mô phỏng Động Thời gian thực · Tương tác Đất – Trụ – Lưới</div>
+              <h2 class="slide-title">Cơ chế Hiệu ứng Vòm, Màng kéo Lưới ĐKT &amp; Phình nở Thân trụ (2,5D–4D)</h2>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button class="btn-action" id="btnSimPlay">⏸ Tạm dừng mô phỏng</button>
+              <div class="seg-group" id="simGridToggle">
+                <button class="seg-btn active" data-grid="on">Có Lưới ĐKT</button>
+                <button class="seg-btn" data-grid="off">Không Lưới</button>
+              </div>
+            </div>
+          </div>
+          <div class="grid-2-asym">
+            <div class="card highlight stagger stagger-1">
+              <div class="card-title">
+                <span>Mặt cắt Mô phỏng Động (s/D = 2,5 · Nhóm trụ 2×2)</span>
+                <span class="pill gold" id="simLoadBadge">p = 72 kPa</span>
+              </div>
+              <div class="chart-box">
+                <svg id="mechSvg" viewBox="0 0 560 340" aria-label="Mô phỏng động cơ chế làm việc"></svg>
+              </div>
+            </div>
+            <div class="card stagger stagger-2" style="justify-content:space-between;">
+              <div class="card-title"><span>Bảng Điều khiển &amp; Thông số Đo Thời gian thực</span></div>
+              <div class="slider-row">
+                <div class="slider-head"><span>Cấp tải trọng tác dụng p (kPa)</span><strong id="simLoadVal">72 kPa</strong></div>
+                <input type="range" id="simLoadSlider" min="18" max="120" step="1" value="72" />
+              </div>
+              <div class="kpi-row" style="grid-template-columns:1fr 1fr;">
+                <div class="kpi-box"><div class="kpi-label">Ứng suất đỉnh trụ σ<sub>c</sub></div><div class="kpi-val gold" id="simSigmaC">162,0 kPa</div></div>
+                <div class="kpi-box"><div class="kpi-label">Áp lực đất nền σ<sub>s</sub></div><div class="kpi-val blue" id="simSigmaS">62,1 kPa</div></div>
+                <div class="kpi-box"><div class="kpi-label">Hệ số tập trung n = σ<sub>c</sub>/σ<sub>s</sub></div><div class="kpi-val green" id="simN">2,61</div></div>
+                <div class="kpi-box"><div class="kpi-label">Độ lún S / Biến dạng lưới ε</div><div class="kpi-val" id="simSettle">4,14 mm · 1,78%</div></div>
+              </div>
+              <ul class="bullet-list">
+                <li><span class="bullet-dot"></span><span><strong>Hiệu ứng vòm (Soil Arching):</strong> Trụ cứng hơn đất yếu → lún lệch → vòm cát truyền tải về đỉnh trụ.</span></li>
+                <li><span class="bullet-dot" style="background:var(--geo-green)"></span><span><strong>Hiệu ứng màng (Membrane):</strong> Lưới ĐKT chịu kéo (ε = 0,45% → 3,67%), kiềm chế phình ngang vùng 2,5D–4D.</span></li>
+                <li><span class="bullet-dot" style="background:var(--geo-red)"></span><span><strong>Phân phối lại ứng suất:</strong> Khi tải p tăng, trụ phình dẻo → n giảm dần từ ~3,64 về ~2,03.</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 5: SINGLE COLUMN RESULTS -->
+        <section class="slide" data-title="Kết quả Trụ đơn (IL &amp; Lưới)" tabindex="-1">
+          <div class="slide-head">
+            <div>
+              <div class="slide-kicker">Chương 3 · Thí nghiệm Trụ đơn VLHR trên Đất yếu Thường Tín</div>
+              <h2 class="slide-title">Ảnh hưởng của Độ sệt I<sub>L</sub> &amp; Lưới ĐKT đến Sức chịu tải q<sub>ult</sub> và Mô đun E<sub>50</sub></h2>
+            </div>
+            <div class="seg-group" id="ilSelector">
+              <button class="seg-btn active" data-il="IL_078">I<sub>L</sub> = 0,78</button>
+              <button class="seg-btn" data-il="IL_10">I<sub>L</sub> = 1,00</button>
+              <button class="seg-btn" data-il="IL_15">I<sub>L</sub> = 1,50</button>
+            </div>
+          </div>
+          <div class="kpi-row stagger stagger-1">
+            <div class="kpi-box"><div class="kpi-label">q<sub>ult</sub> Không lưới</div><div class="kpi-val blue" id="scQNo">378 kPa</div></div>
+            <div class="kpi-box"><div class="kpi-label">q<sub>ult</sub> Có lưới ĐKT</div><div class="kpi-val green" id="scQYes">426 kPa</div></div>
+            <div class="kpi-box"><div class="kpi-label">Mức tăng q<sub>ult</sub></div><div class="kpi-val gold" id="scQGain">+12,7%</div></div>
+            <div class="kpi-box"><div class="kpi-label">Tăng Mô đun E<sub>50</sub></div><div class="kpi-val gold" id="scE50Gain">+19,3%</div><div class="kpi-sub" id="scE50Sub">21,0 → 25,0 MPa</div></div>
+          </div>
+          <div class="grid-2-asym">
+            <div class="card stagger stagger-2">
+              <div class="card-title">
+                <span id="scChartTitle">Đường cong Ứng suất – Biến dạng (σ – ε) · I<sub>L</sub> = 0,78</span>
+                <span class="pill green">Có lưới vs Không lưới</span>
+              </div>
+              <div class="chart-box">
+                <svg id="singleChartSvg" viewBox="0 0 540 280"></svg>
+              </div>
+            </div>
+            <div class="card stagger stagger-3" style="justify-content:space-between;">
+              <div class="card-title"><span>Tổng hợp 3 Trạng thái Đất (Bảng 3.12–3.13)</span></div>
+              <table class="data-table">
+                <thead><tr><th>I<sub>L</sub></th><th>c<sub>u</sub> (kPa)</th><th>q<sub>ult</sub> (Ko)</th><th>q<sub>ult</sub> (Có)</th><th>Tăng</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">0,78</td><td class="mono">20</td><td class="mono">378</td><td class="mono" style="color:var(--geo-green-soft)">426</td><td class="mono" style="color:var(--utc-gold)">+12,7%</td></tr>
+                  <tr><td class="mono">1,00</td><td class="mono">10</td><td class="mono">187</td><td class="mono" style="color:var(--geo-green-soft)">227</td><td class="mono" style="color:var(--utc-gold)">+21,4%</td></tr>
+                  <tr><td class="mono">1,50</td><td class="mono">5</td><td class="mono">148</td><td class="mono" style="color:var(--geo-green-soft)">188</td><td class="mono" style="color:var(--utc-gold)">+27,0%</td></tr>
+                </tbody>
+              </table>
+              <div class="formula-box" style="font-size:0.86rem;">
+                <strong>Khuyến nghị ngưỡng I<sub>L</sub> ≤ 1,0:</strong> Khi I<sub>L</sub> &gt; 1,0 (trạng thái chảy), sức chịu tải giảm mạnh (378 → 148 kPa) và phình ngang lớn; lưới ĐKT đóng góp tỷ lệ cao hơn (+27,0%) nhưng nền vẫn cần kiểm soát ổn định chặt chẽ.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 6: GROUP COLUMN RESULTS -->
+        <section class="slide" data-title="Kết quả Nhóm trụ 2×2 (s/D)" tabindex="-1">
+          <div class="slide-head">
+            <div>
+              <div class="slide-kicker">Chương 3 · Thí nghiệm Nhóm trụ 2×2 Kết hợp Lưới ĐKT (I<sub>L</sub> = 0,78)</div>
+              <h2 class="slide-title">Độ lún Nền gia cố &amp; Quy luật Biến thiên Hệ số Tập trung Ứng suất n</h2>
+            </div>
+            <div class="seg-group" id="sdFilter">
+              <button class="seg-btn active" data-sd="all">Tất cả s/D</button>
+              <button class="seg-btn" data-sd="sD_25">s/D = 2,5</button>
+              <button class="seg-btn" data-sd="sD_30">s/D = 3,0</button>
+              <button class="seg-btn" data-sd="sD_35">s/D = 3,5</button>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card stagger stagger-1">
+              <div class="card-title"><span>Quan hệ Tải trọng – Độ lún (p – S)</span><span class="pill green">Giảm 52,6% lún khi s/D: 3,5→2,5</span></div>
+              <div class="chart-box"><svg id="groupSettleSvg" viewBox="0 0 500 265"></svg></div>
+            </div>
+            <div class="card stagger stagger-2">
+              <div class="card-title"><span>Hệ số Tập trung Ứng suất n = σ<sub>c</sub> / σ<sub>s</sub></span><span class="pill gold">n giảm từ ~3,64 → ~2,00</span></div>
+              <div class="chart-box"><svg id="groupNSvg" viewBox="0 0 500 265"></svg></div>
+            </div>
+          </div>
+          <div class="kpi-row stagger stagger-3">
+            <div class="kpi-box"><div class="kpi-label">s/D = 2,5 (a<sub>s</sub>=12,57%)</div><div class="kpi-val blue">S = 8,21 mm</div><div class="kpi-sub">Tại p=120 kPa · n = 3,64 → 2,03</div></div>
+            <div class="kpi-box"><div class="kpi-label">s/D = 3,0 (a<sub>s</sub>=8,73%)</div><div class="kpi-val gold">S = 12,56 mm</div><div class="kpi-sub">Tại p=120 kPa · n = 3,47 → 2,01</div></div>
+            <div class="kpi-box"><div class="kpi-label">s/D = 3,5 (a<sub>s</sub>=6,41%)</div><div class="kpi-val">S = 17,32 mm</div><div class="kpi-sub">Tại p=120 kPa · n = 3,33 → 2,00</div></div>
+            <div class="kpi-box"><div class="kpi-label">Biến dạng lưới ĐKT ε<sub>max</sub></div><div class="kpi-val green">3,01–3,67%</div><div class="kpi-sub">Tăng theo p và s/D (R² &gt; 0,986)</div></div>
+          </div>
+        </section>
+
+        <!-- SLIDE 7: PLAXIS 3D NUMERICAL SIMULATION -->
+        <section class="slide" data-title="Mô phỏng Số Plaxis 3D" tabindex="-1">
+          <div class="slide-head">
+            <div>
+              <div class="slide-kicker">Chương 4 · Kiểm chứng Mô hình Số &amp; Khảo sát Tham số Mở rộng</div>
+              <h2 class="slide-title">Phân tích Độ nhạy Tham số (E<sub>c</sub>, E<sub>s</sub>, J, s/D) trên Plaxis 3D</h2>
+            </div>
+            <div class="seg-group" id="numParamTabs">
+              <button class="seg-btn active" data-param="Ec">Mô đun trụ E<sub>c</sub></button>
+              <button class="seg-btn" data-param="Es">Mô đun đất E<sub>s</sub></button>
+              <button class="seg-btn" data-param="J">Độ cứng lưới J</button>
+              <button class="seg-btn" data-param="sD">Tỷ lệ s/D</button>
+            </div>
+          </div>
+          <div class="grid-2-asym">
+            <div class="card stagger stagger-1">
+              <div class="card-title">
+                <span id="numChartTitle">Ảnh hưởng Mô đun trụ Ec (MPa) đến hệ số n</span>
+                <span class="pill green">Kiểm chứng R² &gt; 0,94 · RMSE &lt; 7%</span>
+              </div>
+              <div class="chart-box"><svg id="numChartSvg" viewBox="0 0 540 290"></svg></div>
+            </div>
+            <div class="card highlight stagger stagger-2" style="justify-content:space-between;">
+              <div class="card-title"><span>Phát hiện Chính từ Mô hình Số Plaxis 3D</span></div>
+              <div class="formula-box" id="numNoteBox" style="font-size:0.88rem;">
+                Ec và Es là 2 yếu tố ảnh hưởng mạnh nhất (36–68%). Ec tăng từ 15 → 55 MPa làm n tăng mạnh.
+              </div>
+              <ul class="bullet-list">
+                <li><span class="bullet-dot"></span><span><strong>Độ tin cậy mô hình:</strong> Sai số dự báo σ<sub>c</sub>, σ<sub>s</sub> so với thực nghiệm 1:20 đạt R² &gt; 0,94, RMSE &lt; 7% tại s/D = 2,5 và 3,0.</span></li>
+                <li><span class="bullet-dot" style="background:var(--geo-green)"></span><span><strong>Điểm tối ưu độ cứng lưới J:</strong> J = 3 MN/m cho hiệu quả tập trung ứng suất tối ưu; tăng J &gt; 3 MN/m không mang lại lợi ích tương xứng.</span></li>
+                <li><span class="bullet-dot"></span><span><strong>Ý nghĩa thiết kế:</strong> Khẳng định n phụ thuộc phi tuyến vào p, E<sub>c</sub>/E<sub>s</sub> và J, không thể giả định hằng số như công thức kinh điển.</span></li>
+              </ul>
+              <div class="kpi-row-3">
+                <div class="kpi-box"><div class="kpi-label">Ảnh hưởng E<sub>c</sub>, E<sub>s</sub></div><div class="kpi-val gold">36–68%</div></div>
+                <div class="kpi-box"><div class="kpi-label">Lưới tối ưu J</div><div class="kpi-val green">3 MN/m</div></div>
+                <div class="kpi-box"><div class="kpi-label">Độ tin cậy R²</div><div class="kpi-val blue">&gt; 0,94</div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 8: PROPOSED FORMULAS CALCULATOR -->
+        <section class="slide" data-title="Công thức Đề xuất (Interactive)" tabindex="-1">
+          <div class="slide-head">
+            <div>
+              <div class="slide-kicker">Mục 4.5 · Công cụ Tính toán Tương tác Theo Công thức Đề xuất</div>
+              <h2 class="slide-title">Dự tính Sức chịu tải q<sub>ult</sub>, Tập trung Ứng suất n &amp; Hệ số Giảm lún β</h2>
+            </div>
+            <span class="pill gold">Phạm vi: I<sub>L</sub>=0,75–1,0 · c<sub>u</sub>=5–20 kPa · s/D=2,5–3,5 · p=18–120 kPa</span>
+          </div>
+          <div class="grid-2">
+            <div class="card stagger stagger-1" style="justify-content:space-between;">
+              <div class="card-title"><span>Nhập Tham số Thiết kế (Live Calculator)</span></div>
+              <div class="slider-row">
+                <div class="slider-head"><span>Lực dính không thoát nước c<sub>u</sub> (kPa)</span><strong id="calcCuVal">15 kPa</strong></div>
+                <input type="range" id="calcCu" min="5" max="25" step="1" value="15" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>Tỷ lệ khoảng cách trụ s/D</span><strong id="calcSdVal">2,5</strong></div>
+                <input type="range" id="calcSd" min="2.5" max="3.5" step="0.1" value="2.5" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>Tải trọng khối đắp p (kPa)</span><strong id="calcPVal">120 kPa</strong></div>
+                <input type="range" id="calcP" min="18" max="120" step="2" value="120" />
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:0.9rem;font-weight:600;color:var(--text-main)">Bố trí lưới ĐKT trên đỉnh trụ:</span>
+                <div class="seg-group" id="calcGridToggle">
+                  <button class="seg-btn active" data-g="yes">Có lưới ĐKT</button>
+                  <button class="seg-btn" data-g="no">Không lưới</button>
+                </div>
+              </div>
+              <div class="formula-box" style="font-size:0.85rem;line-height:1.55;">
+                q<sub>ult,geo</sub> = 21,208 × c<sub>u</sub> (R² = 0,9966) &nbsp;|&nbsp; q<sub>ult,no</sub> = 18,312 × c<sub>u</sub><br/>
+                σ<sub>s</sub> = (0,10·s/D + 0,594)·p &nbsp;|&nbsp; σ<sub>c</sub> = (9·s/D + 55,82)·ln(p) − (25,03·s/D + 112,48)<br/>
+                n = σ<sub>c</sub> / σ<sub>s</sub> &nbsp;|&nbsp; β = 1 / [1 + (n − 1)·a<sub>s</sub>]
+              </div>
+            </div>
+            <div class="card highlight stagger stagger-2" style="justify-content:space-between;">
+              <div class="card-title"><span>Kết quả Tính toán Thời gian thực</span><span class="pill green">Sai số &lt; 8%</span></div>
+              <div class="kpi-row" style="grid-template-columns:1fr 1fr;">
+                <div class="kpi-box"><div class="kpi-label">Sức chịu tải q<sub>ult</sub></div><div class="kpi-val gold" id="outQult">318,1 kPa</div><div class="kpi-sub" id="outQultSub">Có lưới ĐKT (N<sub>c</sub> = 21,208)</div></div>
+                <div class="kpi-box"><div class="kpi-label">Hệ số tập trung n</div><div class="kpi-val green" id="outN">1,97</div><div class="kpi-sub" id="outAS">a<sub>s</sub> = 12,57%</div></div>
+                <div class="kpi-box"><div class="kpi-label">Ứng suất đỉnh trụ σ<sub>c</sub></div><div class="kpi-val blue" id="outSigmaC">199,9 kPa</div></div>
+                <div class="kpi-box"><div class="kpi-label">Áp lực đất nền σ<sub>s</sub></div><div class="kpi-val" id="outSigmaS">101,3 kPa</div></div>
+              </div>
+              <div class="kpi-box" style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;">
+                <div>
+                  <div class="kpi-label">Hệ số giảm lún β = S' / S</div>
+                  <div class="kpi-sub">β càng nhỏ → hiệu quả giảm lún càng cao</div>
+                </div>
+                <div class="kpi-val gold" style="font-size:1.75rem;" id="outBeta">0,891</div>
+              </div>
+              <div style="font-size:0.86rem;color:var(--text-muted);font-weight:500;">
+                So với Han &amp; Ye (2001) (sai số ~15%), công thức đề xuất phản ánh trực tiếp tải trọng p và khoảng cách s/D với sai số tối đa &lt; 8%.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 9: CASE STUDY SONG LAM -->
+        <section class="slide" data-title="Vận dụng: Đường ven sông Lam" tabindex="-1">
+          <div class="slide-head">
+            <div>
+              <div class="slide-kicker">Vận dụng Tính toán Công trình Thực tế · Nghệ An</div>
+              <h2 class="slide-title">Đường ven sông Lam (Đô Lương, km1+200 – km2+300) · So sánh Phương án s/D</h2>
+            </div>
+            <div class="seg-group" id="caseSdTabs">
+              <button class="seg-btn active" data-csd="sD_25">Phương án s/D = 2,5</button>
+              <button class="seg-btn" data-csd="sD_30">Phương án s/D = 3,0</button>
+              <button class="seg-btn" data-csd="sD_35">Phương án s/D = 3,5</button>
+            </div>
+          </div>
+          <div class="grid-2-asym">
+            <div class="card stagger stagger-1" style="justify-content:space-between;">
+              <div class="card-title"><span>Điều kiện Địa chất &amp; Giải pháp Thiết kế</span><span class="pill gold">Đắp H = 6 m · p = 120 kPa</span></div>
+              <table class="data-table">
+                <thead><tr><th>Hạng mục</th><th>Thông số Thiết kế</th></tr></thead>
+                <tbody>
+                  <tr><td>Nền đất yếu</td><td class="mono">Dày 12–16 m · c<sub>u</sub> = 15 kPa (0,75 ≤ I<sub>L</sub> ≤ 1,0)</td></tr>
+                  <tr><td>Trụ đá VLHR</td><td class="mono">D = 0,8 m · L = 12 m · E<sub>c</sub> = 25 MPa · φ = 38°</td></tr>
+                  <tr><td>Lưới ĐKT</td><td class="mono">PET 200 kN/m · Độ cứng J = 2.000 kN/m</td></tr>
+                  <tr><td>q<sub>ult</sub> (Có / Không lưới)</td><td class="mono" style="color:var(--geo-green-soft)">318,1 kPa / 274,7 kPa (+15,8%)</td></tr>
+                </tbody>
+              </table>
+              <div class="formula-box" style="font-size:0.86rem;">
+                Lưu ý học thuật: Đây là tính toán minh họa áp dụng công thức đề xuất và đối chiếu Plaxis 3D / FHWA, chưa phải kiểm chứng bằng quan trắc hiện trường.
+              </div>
+            </div>
+            <div class="card highlight stagger stagger-2" style="justify-content:space-between;">
+              <div class="card-title"><span>Kết quả Phương án Đang chọn</span><span class="pill green" id="caseTitleBadge">s/D = 2,5</span></div>
+              <div class="kpi-row" style="grid-template-columns:1fr 1fr;">
+                <div class="kpi-box"><div class="kpi-label">Tỷ lệ thay thế a<sub>s</sub></div><div class="kpi-val blue" id="caseAs">12,57%</div></div>
+                <div class="kpi-box"><div class="kpi-label">Hệ số n (p=120 kPa)</div><div class="kpi-val gold" id="caseN">1,97</div></div>
+                <div class="kpi-box"><div class="kpi-label">Hệ số giảm lún β</div><div class="kpi-val green" id="caseBeta">0,891</div></div>
+                <div class="kpi-box"><div class="kpi-label">Giảm lún / Sai lệch Plaxis 3D</div><div class="kpi-val gold" id="caseDiff">24% · &lt; 2,1%</div></div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Đối chiếu Tiêu chuẩn FHWA &amp; Kết luận Thiết kế</div>
+                <div style="font-size:0.9rem;margin-top:4px;line-height:1.45;color:var(--text-main);">
+                  • Phương án <strong>s/D = 2,5</strong> đạt hiệu quả giảm lún tốt nhất (<strong>11–24%</strong> tùy cấp tải).<br/>
+                  • Hệ số β tính theo công thức đề xuất chênh lệch <strong>&lt; 3%</strong> so với Plaxis 3D (FHWA: 0,67–0,89).
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 10: CONCLUSIONS -->
+        <section class="slide" data-title="Kết luận &amp; Đóng góp mới" tabindex="-1">
+          <div class="slide-head">
+            <div>
+              <div class="slide-kicker">Tổng kết Luận án Tiến sĩ · NCS. Nguyễn Hải Hà</div>
+              <h2 class="slide-title">5 Kết luận Chính, 4 Đóng góp Mới &amp; Định hướng Nghiên cứu Tiếp theo</h2>
+            </div>
+            <span class="pill gold">Trân trọng cảm ơn Hội đồng!</span>
+          </div>
+          <div class="grid-3">
+            <div class="card stagger stagger-1">
+              <div class="card-title"><span>5 Kết luận Chính</span><span class="pill blue">Thực nghiệm &amp; Số</span></div>
+              <ul class="bullet-list">
+                <li><span class="bullet-dot"></span><span>Thực hiện thành công <strong>18 TN MHVL 1:20</strong> (trụ đơn, nhóm 2×2) trên đất yếu Thường Tín.</span></li>
+                <li><span class="bullet-dot"></span><span>Lưới ĐKT tăng q<sub>ult</sub> trụ đơn <strong>12,7% – 21,4% – 27,0%</strong>; khuyến nghị áp dụng I<sub>L</sub> ≤ 1,0.</span></li>
+                <li><span class="bullet-dot"></span><span>Giảm s/D từ 3,5 → 2,5 giảm lún <strong>52,6%</strong> (17,32 → 8,21 mm tại p=120 kPa).</span></li>
+                <li><span class="bullet-dot"></span><span>Hệ số n giảm theo tải (~3,6 → ~2,0): <strong>không coi là hằng số</strong>.</span></li>
+                <li><span class="bullet-dot"></span><span>Plaxis 3D kiểm chứng <strong>R² &gt; 0,94</strong>; đề xuất công thức q<sub>ult</sub>, n, β.</span></li>
+              </ul>
+            </div>
+            <div class="card highlight stagger stagger-2">
+              <div class="card-title"><span>4 Đóng góp Mới của Luận án</span><span class="pill gold">Khoa học &amp; Thực tiễn</span></div>
+              <ul class="bullet-list">
+                <li><span class="bullet-dot"></span><span>Bộ dữ liệu thực nghiệm đồng bộ (tải – lún – ứng suất – n) hệ trụ VLHR + lưới ĐKT trên mô hình 1:20.</span></li>
+                <li><span class="bullet-dot"></span><span>Làm rõ ảnh hưởng đồng thời của s/D, cấp tải đến n và lún; của I<sub>L</sub> và lưới đến q<sub>ult</sub>, E<sub>50</sub>.</span></li>
+                <li><span class="bullet-dot"></span><span>Lượng hóa mức cải thiện sức chịu tải theo trạng thái đất và ngưỡng I<sub>L</sub> = 1,0.</span></li>
+                <li><span class="bullet-dot"></span><span>Đề xuất công thức hiệu chỉnh q<sub>ult</sub>, n, β và phần mềm tương tác <strong>GRCS-App</strong>.</span></li>
+              </ul>
+            </div>
+            <div class="card stagger stagger-3" style="justify-content:space-between;">
+              <div class="card-title"><span>Hạn chế &amp; Hướng Tiếp theo</span><span class="pill green">Roadmap</span></div>
+              <ul class="bullet-list">
+                <li><span class="bullet-dot" style="background:var(--geo-amber)"></span><span><strong>Hạn chế:</strong> Chưa có quan trắc hiện trường; nền 1 lớp đồng nhất; trụ chống, tải tĩnh, mô hình Mohr–Coulomb.</span></li>
+                <li><span class="bullet-dot" style="background:var(--geo-green)"></span><span><strong>Kiến nghị:</strong> Quan trắc hiện trường (n, lún, lực kéo lưới); xem xét bổ sung TCCS 41:2022, TCCS 66:2015.</span></li>
+              </ul>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <span style="font-size:0.85rem;font-weight:700;color:var(--utc-navy)">Truy cập nhanh mô phỏng:</span>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button class="btn-action" data-jump="3">▶ Mô phỏng Động</button>
+                  <button class="btn-action" data-jump="7">🧮 Công thức Đề xuất</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- FOOTER NAVIGATION -->
+      <footer class="stage-footer">
+        <div class="progress-dots" id="progressDots" aria-label="Tiến độ slide"></div>
+        <div style="font-size:0.82rem;color:var(--text-muted);font-weight:500;">
+          Phím tắt: <strong style="color:var(--utc-navy)">← / →</strong> Chuyển slide · <strong style="color:var(--utc-navy)">G</strong> Mục lục · <strong style="color:var(--utc-navy)">F</strong> Toàn màn hình
+        </div>
+        <div class="nav-controls">
+          <button class="nav-btn" id="btnPrev">← Trước</button>
+          <span class="slide-counter" id="slideCounter">1 / 10</span>
+          <button class="nav-btn" id="btnNext">Tiếp →</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- SLIDE OVERVIEW DIALOG -->
+  <dialog id="overviewDialog">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="font-size:1.1rem;font-weight:800;color:var(--utc-blue);">Mục lục Slide &amp; Dashboard (16:9)</h3>
+      <button class="nav-btn" id="btnCloseOverview">✕ Đóng</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
